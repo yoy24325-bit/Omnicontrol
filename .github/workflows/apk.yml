@@ -13,6 +13,8 @@ jobs:
           flutter create --org com.example --platforms=android omnicontrol
           unzip -o omnicontrol.zip -d omnicontrol -x pubspec.yaml
           cd omnicontrol
+          sed -i 's/frame\.fold(0,/frame.fold<int>(0,/' lib/adapters/ir_adapter.dart
+          sed -i 's/flutter\.compileSdkVersion/37/' android/app/build.gradle.kts
           flutter pub add nsd flutter_blue_plus permission_handler http xml
           flutter build apk --debug
       - uses: actions/upload-artifact@v4
