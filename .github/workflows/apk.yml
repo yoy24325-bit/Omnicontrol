@@ -1,0 +1,21 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: |
+          flutter create --org com.example --platforms=android omnicontrol
+          unzip -o omnicontrol.zip -d omnicontrol -x pubspec.yaml
+          cd omnicontrol
+          flutter pub add nsd flutter_blue_plus permission_handler http xml
+          flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omnicontrol-apk
+          path: omnicontrol/build/app/outputs/flutter-apk/app-debug.apk
